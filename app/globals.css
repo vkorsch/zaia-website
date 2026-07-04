@@ -1,26 +1,73 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background-start: #2c2d2d;
+  --background-end: #242425;
+  --foreground: #f7f7f2;
+  --muted: #b8bbbb;
+  --accent-start: #ff6265;
+  --accent-end: #e03340;
+  --font-display-stack: "Clash Display Variable", "Clash Display", "Arial",
+    sans-serif;
+  --font-body-stack: "Satoshi", "Inter", "Segoe UI", "Helvetica Neue", Arial,
+    sans-serif;
 }
 
 @theme inline {
-  --color-background: var(--background);
+  --color-background: var(--background-end);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body-stack);
+  --font-display: var(--font-display-stack);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background-end);
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
+  background: linear-gradient(
+    90deg,
+    var(--background-start) 0%,
+    var(--background-end) 100%
+  );
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body-stack);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(255, 98, 101, 0.35);
+  color: white;
+}
+
+.gradient-text {
+  background: linear-gradient(
+    90deg,
+    var(--accent-start) 0%,
+    var(--accent-end) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -1,8 +1,9 @@
-Place future local font files here, for example:
+Local brand fonts live here:
 
-- `ClashDisplay-Variable.woff2`
-- `Satoshi-Regular.woff2`
+- `ClashDisplay_Complete/Fonts/WEB/fonts/ClashDisplay-Variable.woff2`
+- `Satoshi_Complete/Fonts/WEB/fonts/Satoshi-Regular.woff2`
+- `Satoshi_Complete/Fonts/WEB/fonts/Satoshi-Medium.woff2`
+- `Satoshi_Complete/Fonts/WEB/fonts/Satoshi-Bold.woff2`
 
-When the files are available, wire them in `app/layout.tsx` with
-`next/font/local` and map their variables to `--font-display-stack` and
-`--font-body-stack` in `app/globals.css`.
+They are wired in `app/layout.tsx` with `next/font/local` and exposed through
+`--font-display-stack` and `--font-body-stack` in `app/globals.css`.

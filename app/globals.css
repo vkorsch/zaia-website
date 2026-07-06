@@ -7,10 +7,10 @@
   --muted: #b8bbbb;
   --accent-start: #ff6265;
   --accent-end: #e03340;
-  --font-display-stack: "Clash Display Variable", "Clash Display", "Arial",
-    sans-serif;
-  --font-body-stack: "Satoshi", "Inter", "Segoe UI", "Helvetica Neue", Arial,
-    sans-serif;
+  --font-display-stack: var(--font-clash-display), "Clash Display Variable",
+    "Clash Display", "Arial", sans-serif;
+  --font-body-stack: var(--font-satoshi), "Satoshi", "Inter", "Segoe UI",
+    "Helvetica Neue", Arial, sans-serif;
 }
 
 @theme inline {

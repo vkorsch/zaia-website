@@ -2,53 +2,52 @@ import {
   ArrowRight,
   Bot,
   CheckCircle2,
-  CloudCog,
   Database,
+  FileSearch,
   LibraryBig,
   MessageSquareText,
-  PlugZap,
   Search,
   Sparkles,
 } from "lucide-react";
 
 const sourceRows = [
   {
-    title: "Retrieval augmented literature review",
-    meta: "Journal article - 2026",
+    title: "Literaturreview mit Retrieval-Augmentierung",
+    meta: "Zeitschriftenartikel - 2026",
     score: "94%",
   },
   {
-    title: "Context-aware source evaluation",
-    meta: "Conference paper - 2025",
+    title: "Kontextbewusste Quellenbewertung",
+    meta: "Konferenzbeitrag - 2025",
     score: "88%",
   },
   {
-    title: "Collaborative annotation workflows",
-    meta: "Working paper - 2024",
+    title: "Kollaborative Annotationsabläufe",
+    meta: "Arbeitspapier - 2024",
     score: "81%",
   },
 ];
 
-const insightTags = ["method fit", "high relevance", "shared library"];
+const insightTags = ["Methodenfit", "hohe Relevanz", "geteilte Bibliothek"];
 
 const productPillars = [
   {
-    icon: PlugZap,
-    title: "Zotero-native",
-    description:
-      "ZAIA brings AI assistance into the place where your references already live.",
-  },
-  {
     icon: Search,
-    title: "Research-focused",
+    title: "Suchen",
     description:
-      "Search, understand, and analyze sources with workflows tailored to scientific literature work.",
+      "Finde relevante Quellen in deiner Bibliothek schneller und gezielter.",
   },
   {
-    icon: CloudCog,
-    title: "Model-flexible",
+    icon: MessageSquareText,
+    title: "Fragen",
     description:
-      "Built toward local model support and optional cloud-based LLM connections.",
+      "Stelle Fragen an deine Literatur und erhalte kontextbezogene Antworten direkt aus deiner Bibliothek.",
+  },
+  {
+    icon: FileSearch,
+    title: "Analysieren",
+    description:
+      "Verstehe Inhalte, Argumente und Zusammenhänge einzelner Quellen einfacher und schneller.",
   },
 ];
 
@@ -56,7 +55,7 @@ function HeroMockup() {
   return (
     <div
       className="relative mx-auto w-full max-w-[660px]"
-      aria-label="Abstract ZAIA interface preview"
+      aria-label="Abstrakte Vorschau der ZAIA-Oberfläche"
     >
       <div
         aria-hidden="true"
@@ -71,7 +70,7 @@ function HeroMockup() {
           </div>
           <div className="flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.04] px-3 py-1 text-xs text-zinc-400">
             <Sparkles aria-hidden="true" size={13} />
-            ZAIA Assistant active
+            ZAIA-Assistent aktiv
           </div>
         </div>
 
@@ -80,10 +79,10 @@ function HeroMockup() {
             <div className="mb-5 flex items-center justify-between gap-4">
               <div>
                 <p className="text-xs uppercase tracking-[0.18em] text-zinc-500">
-                  Zotero Library
+                  Zotero-Bibliothek
                 </p>
                 <h3 className="mt-1 font-display text-xl font-bold text-white">
-                  1,284 sources
+                  1.284 Quellen
                 </h3>
               </div>
               <div className="flex size-11 items-center justify-center rounded-[8px] bg-white/[0.06] text-[#ff6b6d]">
@@ -94,10 +93,10 @@ function HeroMockup() {
             <div className="mb-5 flex items-center gap-3 rounded-[8px] border border-white/[0.09] bg-white/[0.045] px-3 py-2.5">
               <Search aria-hidden="true" className="shrink-0 text-zinc-500" size={18} />
               <span className="min-w-0 flex-1 truncate text-sm text-zinc-300">
-                papers on AI-assisted source evaluation
+                Fachartikel zur KI-gestützten Quellenbewertung
               </span>
               <span className="rounded-full bg-[#ff6265]/15 px-2.5 py-1 text-xs font-semibold text-[#ff8789]">
-                semantic
+                semantisch
               </span>
             </div>
 
@@ -133,9 +132,9 @@ function HeroMockup() {
               </div>
               <div>
                 <p className="font-display text-lg font-bold text-white">
-                  Ask your library
+                  Fragen an Ihre Bibliothek
                 </p>
-                <p className="text-xs text-zinc-500">Contextual answers</p>
+                <p className="text-xs text-zinc-500">Kontextbezogene Antworten</p>
               </div>
             </div>
 
@@ -147,7 +146,7 @@ function HeroMockup() {
                   size={18}
                 />
                 <p className="text-sm leading-6 text-zinc-300">
-                  Which sources are strongest for evaluating AI research tools?
+                  Welche Quellen eignen sich am besten zur Bewertung von KI-Recherchewerkzeugen?
                 </p>
               </div>
               <div className="space-y-2.5">
@@ -172,11 +171,11 @@ function HeroMockup() {
               <div className="rounded-[8px] border border-[#ff6265]/25 bg-[#ff6265]/10 p-4">
                 <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-[#ff8789]">
                   <Database aria-hidden="true" size={16} />
-                  12 source clusters analyzed
+                  12 Quellengruppen analysiert
                 </div>
                 <p className="text-sm leading-6 text-zinc-300">
-                  ZAIA surfaces the most relevant papers, arguments, metadata,
-                  and collaborative context directly inside the research flow.
+                  ZAIA hebt die relevantesten Fachartikel, Argumente, Metadaten
+                  und kollaborativen Kontexte direkt im Recherchefluss hervor.
                 </p>
               </div>
             </div>
@@ -201,7 +200,7 @@ export function Hero() {
       <div className="max-w-3xl">
         <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.05] px-4 py-2 text-sm text-zinc-300">
           <Sparkles aria-hidden="true" size={16} className="text-[#ff6b6d]" />
-          AI-powered Zotero research assistant
+          Zotero AI Assistent
         </div>
 
         <h1 className="font-display text-5xl font-bold leading-[0.95] text-white sm:text-6xl lg:text-7xl xl:text-8xl">
@@ -210,9 +209,9 @@ export function Hero() {
         </h1>
 
         <p className="mt-7 max-w-2xl text-lg leading-8 text-zinc-300 sm:text-xl sm:leading-9">
-          ZAIA is an AI-powered Zotero plugin that supports scientific work
-          through intelligent search, source analysis, and assistive workflows
-          directly inside Zotero.
+          ZAIA ist ein KI-gestütztes Zotero-Plugin,
+          das wissenschaftliches Arbeiten direkt in deiner
+          Literaturverwaltung smarter macht.
         </p>
 
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -220,7 +219,7 @@ export function Hero() {
             href="#download"
             className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#ff6265] to-[#e03340] px-6 text-sm font-bold text-white shadow-[0_16px_42px_rgba(224,51,64,0.28)] transition hover:brightness-110"
           >
-            Download ZAIA
+            ZAIA installieren
             <ArrowRight
               aria-hidden="true"
               size={17}
@@ -231,7 +230,7 @@ export function Hero() {
             href="#insights"
             className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/[0.14] bg-white/[0.045] px-6 text-sm font-bold text-zinc-100 transition hover:border-white/25 hover:bg-white/[0.07]"
           >
-            View insights
+            Insights ansehen
           </a>
         </div>
 
@@ -242,9 +241,9 @@ export function Hero() {
             return (
               <article
                 key={pillar.title}
-                className="rounded-[8px] border border-white/[0.09] bg-white/[0.04] p-4"
+                className="group rounded-[8px] border border-white/[0.09] bg-white/[0.04] p-4 shadow-[0_18px_70px_rgba(0,0,0,0.18)] transition duration-300 hover:-translate-y-1 hover:border-[#ff6265]/45 hover:bg-white/[0.065]"
               >
-                <div className="mb-4 flex size-10 items-center justify-center rounded-[8px] border border-white/[0.1] bg-white/[0.055] text-[#ff6b6d]">
+                <div className="mb-4 flex size-10 items-center justify-center rounded-[8px] border border-white/[0.1] bg-white/[0.055] text-[#ff6b6d] shadow-[0_0_28px_rgba(255,98,101,0.14)] transition duration-300 group-hover:border-[#ff6265]/45">
                   <Icon aria-hidden="true" size={19} strokeWidth={1.8} />
                 </div>
                 <h2 className="font-display text-base font-bold text-white">

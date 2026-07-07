@@ -1,4 +1,8 @@
+"use client";
+
 import Image from "next/image";
+import type { CSSProperties, ReactNode, Ref } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   BrainCircuit,
@@ -9,9 +13,7 @@ import {
   FileSearch,
   Filter,
   Keyboard,
-  MessageSquareText,
   PackageCheck,
-  Search,
   SlidersHorizontal,
   UsersRound,
 } from "lucide-react";
@@ -19,7 +21,10 @@ import { FeatureCard } from "./FeatureCard";
 import { Hero } from "./Hero";
 import { SectionHeader } from "./SectionHeader";
 
-const githubUrl = "https://github.com/vkorsch/zaia-website";
+type FaqItem = {
+  question: string;
+  answer: ReactNode;
+};
 
 const navItems = [
   { label: "Answers", href: "#answers" },
@@ -27,121 +32,243 @@ const navItems = [
   { label: "About", href: "#about" },
 ];
 
-const faqItems = [
+const faqItems: FaqItem[] = [
   {
-    question: "What is ZAIA?",
+    question: "Welche KI nutzt ZAIA??",
     answer:
-      "ZAIA is an AI-powered Zotero plugin for smarter search, source analysis, and research assistance.",
+      "ZAIA unterstützt lokale und cloudbasierte Modelle. Nutzer können je nach Bedarf zwischen verfügbaren Modellen wechseln.",
   },
   {
-    question: "Who is ZAIA for?",
+    question: "Ist ein API-Key wirklich notwenig?",
     answer:
-      "ZAIA is built for students, researchers, and teams working with scientific literature in Zotero.",
+      "Nicht zwingend. ZAIA funktioniert mit lokalen KI-Modellen auch ohne API-Key.",
   },
   {
-    question: "Does ZAIA work inside Zotero?",
+    question: "Verändert ZAIA meine Daten?",
     answer:
-      "Yes. ZAIA is designed to integrate directly into Zotero instead of replacing your research library.",
+      "Nein, ZAIA unterstützt deine Arbeit, ohne deine Bibliothek ungefragt zu verändern.",
   },
   {
-    question: "Can ZAIA use local AI models?",
+    question: "Nutzt ZAIA Tags und Metadaten?",
     answer:
-      "Local model support is part of the product direction, especially for privacy-conscious workflows.",
+      "Ja, ZAIA kann Tags und bibliografische Metadaten einbeziehen, um Suche und Filterung gezielter zu machen.",
   },
   {
-    question: "Does ZAIA support cloud-based LLMs?",
+    question: "Für wen ist ZAIA gedacht?",
     answer:
-      "Cloud-based LLM support is planned as an optional path for users who prefer hosted models.",
+      "Für Studierende, Forschende und alle, die wissenschaftlich mit Zotero arbeiten.",
   },
   {
-    question: "Is ZAIA designed for group libraries?",
-    answer:
-      "Yes. Collaborative research workflows and Zotero group libraries are considered in the concept.",
-  },
-  {
-    question: "What are ZAIA Skills?",
-    answer:
-      "ZAIA Skills are modular research actions such as summaries, source evaluation, argument analysis, and writing support.",
-  },
-  {
-    question: "Is ZAIA already available?",
-    answer:
-      "ZAIA is currently in development. Release information will be shared when the first prototype is ready.",
+    question: "Wie installiere ich ZAIA?",
+    answer: (
+      <>
+        ZAIA kannst du direkt über den Installationsbereich auf dieser Seite
+        aufrufen. Dort findest du auch die Installationsanleitung, Hinweise zur
+        Einrichtung und alle nächsten Schritte für den Start.
+        <a
+          href="#download"
+          className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#ff6265]/35 bg-[#ff6265]/12 px-4 text-sm font-bold text-white transition hover:border-[#ff6265]/55 hover:bg-[#ff6265]/18"
+        >
+          Zur Installation
+          <ArrowRight aria-hidden="true" size={15} />
+        </a>
+      </>
+    ),
   },
 ];
 
 const features = [
   {
-    icon: Search,
-    title: "AI-powered Search",
-    description: "Search through your Zotero library more intelligently.",
-  },
-  {
-    icon: MessageSquareText,
-    title: "Ask Your Library",
-    description:
-      "Ask questions and get contextual answers based on your sources.",
-  },
-  {
-    icon: FileSearch,
-    title: "Source Analysis",
-    description: "Analyze papers, arguments, relevance, and sentiment.",
-  },
-  {
-    icon: SlidersHorizontal,
-    title: "Smart Filters",
-    description: "Filter by tags, metadata, and bibliographic criteria.",
-  },
-  {
     icon: CloudCog,
-    title: "Local & Cloud AI",
-    description:
-      "Connect local models without an API key or choose cloud-based LLMs.",
+    title: "Lokale & Cloud-KI",
+    description: "ZAIA unterstützt lokale KI-Modelle und cloudbasierte Sprachmodelle. So kann je nach Bedarf zwischen lokaler Verarbeitung, Flexibilität und leistungsstarken LLMs gewählt werden.",
   },
   {
     icon: UsersRound,
-    title: "Group Library Support",
+    title: "Group Libraries",
     description:
-      "Designed for collaborative research workflows in Zotero.",
-  },
-  {
-    icon: BrainCircuit,
-    title: "Research Skills",
-    description:
-      "Modular skills for summaries, source evaluation, argument analysis, and writing support.",
+      "ZAIA ist mit Zotero Group Libraries kompatibel und unterstützt damit auch gemeinsame Literaturbestände in Projekt- und Forschungsteams.",
   },
   {
     icon: Keyboard,
-    title: "Shortcut Access",
+    title: "Shortcuts",
+    description: "ZAIA bietet praktische Shortcuts für zentrale Aktionen im Plugin. So lassen sich wichtige Funktionen schneller ausführen und der Arbeitsfluss in Zotero bleibt effizient.",
+  },
+  {
+    icon: SlidersHorizontal,
+    title: "Filtermöglichkeiten",
+    description: "Tags und Metainformationen helfen dabei, Literaturbestände gezielter zu durchsuchen und relevante Quellen schneller in Zotero zu finden.",
+  },
+  {
+    icon: BrainCircuit,
+    title: "Skills",
     description:
-      "Access ZAIA quickly while reading, filtering, and working through your library.",
+      "Skills erweitern ZAIA um spezialisierte Funktionen für wissenschaftliche Arbeitsprozesse - zum Beispiel Zusammenfassungen, Quellenanalyse oder Schreibunterstützung.",
+  },
+  {
+    icon: FileSearch,
+    title: "Kontextauswahl",
+    description:
+      "ZAIA ermöglicht eine dynamische Kontextauswahl, sodass gezielt bestimmt werden kann, welche Quellen, Tags oder Bibliotheksbereiche für eine Anfrage berücksichtigt werden.",
   },
 ];
 
-const aboutCards = [
+const teamMembers = [
   {
-    label: "Project context",
-    text: "ZAIA is created as part of a Wirtschaftsinformatik project with a clear product-oriented prototype scope.",
+    name: "Frank Baum",
+    role: "Setup & KI-Anbindung",
   },
   {
-    label: "Prototype goal",
-    text: "The goal is to explore how an AI-powered Zotero plugin can support real scientific work without moving users into another tool.",
+    name: "Vincent Korsch",
+    role: "UI-Design & Branding",
   },
   {
-    label: "Research workflow",
-    text: "The focus is practical support for searching, filtering, understanding, and evaluating literature collections.",
+    name: "Nicolas Medda",
+    role: "Embedding & Indexierung",
   },
   {
-    label: "Professional standard",
-    text: "The project is presented as a serious research software concept, not as a generic student project page.",
+    name: "Timo Rausch",
+    role: "KI-Anbindung & Architektur",
+  },
+  {
+    name: "Henrik Schneider",
+    role: "Indexierung & Datenspeicherung",
   },
 ];
 
-const downloadNotes = [
-  "For Zotero Desktop",
-  "Prototype in development",
-  "Release information will be available soon",
+const installationSteps = [
+  "Lade die aktuelle .xpi-Datei von ZAIA herunter.",
+  "Öffne Zotero Desktop.",
+  "Öffne in der oberen Menüleiste Werkzeuge → Plugins.",
+  "Ziehe die heruntergeladene .xpi-Datei in das Plugins-Fenster.",
+  "Bestätige die Installation, wenn Zotero danach fragt.",
+  "Starte Zotero neu, falls Zotero oder ZAIA dich dazu auffordert.",
 ];
+
+function GithubMark({ size = 16 }: { size?: number }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      fill="currentColor"
+      className="shrink-0"
+    >
+      <path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.52 2.87 8.35 6.84 9.71.5.09.68-.22.68-.49 0-.24-.01-.89-.01-1.74-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.31 9.31 0 0 1 12 6.97c.85 0 1.7.12 2.5.34 1.9-1.33 2.74-1.05 2.74-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.17 10.17 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z" />
+    </svg>
+  );
+}
+
+function InstallationIntro({
+  rootRef,
+}: {
+  rootRef?: Ref<HTMLDivElement>;
+}) {
+  return (
+    <div ref={rootRef} className="flex max-w-3xl flex-col items-start">
+      <div className="mb-5 inline-flex self-start items-center gap-2 rounded-full border border-[#ff6265]/25 bg-[#ff6265]/10 px-4 py-2 text-sm font-semibold text-[#ff9a9b]">
+        <PackageCheck aria-hidden="true" size={16} />
+        Jetzt verfügbar
+      </div>
+      <h2 className="font-display text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
+        <span className="gradient-text">ZAIA</span> installieren
+      </h2>
+      <p className="mt-5 max-w-2xl text-lg leading-8 text-zinc-300">
+        Installiere ZAIA direkt für Zotero Desktop. Im Installationsbereich
+        findest du außerdem die Anleitung, Hinweise zur Einrichtung und die
+        wichtigsten Schritte für einen schnellen Start.
+      </p>
+    </div>
+  );
+}
+
+function InstallationGuide({
+  isOpen,
+  onToggle,
+  contentRef,
+  rootRef,
+}: {
+  isOpen: boolean;
+  onToggle: () => void;
+  contentRef?: Ref<HTMLDivElement>;
+  rootRef?: Ref<HTMLElement>;
+}) {
+  return (
+    <article
+      ref={rootRef}
+      className="h-full rounded-[8px] border border-white/[0.09] bg-white/[0.045] p-5 transition duration-300 hover:border-[#ff6265]/35 hover:bg-white/[0.06]"
+    >
+      <button
+        type="button"
+        aria-expanded={isOpen}
+        className="flex w-full cursor-pointer items-center justify-between gap-4 text-left"
+        onClick={onToggle}
+      >
+        <span className="font-display text-lg font-bold text-white">
+          Installationsanleitung
+        </span>
+        <ChevronDown
+          aria-hidden="true"
+          size={19}
+          className={`shrink-0 text-[#ff6b6d] transition duration-300 ${isOpen ? "rotate-180" : ""
+            }`}
+        />
+      </button>
+      <div
+        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+          }`}
+      >
+        <div ref={contentRef} className="overflow-hidden">
+          <ol className="mt-5 space-y-3 text-sm leading-7 text-zinc-400">
+            {installationSteps.map((step, index) => (
+              <li key={step} className="flex gap-3">
+                <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border border-[#ff6265]/30 bg-[#ff6265]/10 text-xs font-bold text-[#ff9a9b]">
+                  {index + 1}
+                </span>
+                <span>{step}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function InstallationCard() {
+  return (
+    <div className="flex h-full w-full flex-col rounded-[8px] border border-white/[0.09] bg-[#202121]/90 p-5 shadow-[0_24px_80px_rgba(0,0,0,0.24)] transition-all duration-300 ease-out sm:min-w-[340px]">
+      <div className="mb-5 flex size-12 items-center justify-center rounded-[8px] bg-gradient-to-r from-[#ff6265] to-[#e03340] text-white shadow-[0_0_34px_rgba(224,51,64,0.3)]">
+        <Download aria-hidden="true" size={23} />
+      </div>
+      <p className="font-display text-2xl font-bold text-white">
+        Release 1.0.0
+      </p>
+      <p className="mt-3 text-sm leading-7 text-zinc-400">
+        Veröffentlicht am: 24.07.2026
+      </p>
+      <div className="flex-1" />
+      <button
+        type="button"
+        aria-disabled="true"
+        className="mt-7 inline-flex min-h-12 w-full cursor-default items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#ff6265] to-[#e03340] px-5 text-sm font-bold text-white shadow-[0_16px_42px_rgba(224,51,64,0.28)]"
+      >
+        .xpi-Datei herunterladen
+        <Download aria-hidden="true" size={16} />
+      </button>
+      <button
+        type="button"
+        aria-disabled="true"
+        className="mt-3 inline-flex min-h-12 w-full cursor-default items-center justify-center gap-2 rounded-full border border-white/[0.14] bg-white/[0.045] px-5 text-sm font-bold text-white"
+      >
+        <GithubMark size={16} />
+        GitHub öffnen
+        <ExternalLink aria-hidden="true" size={16} />
+      </button>
+    </div>
+  );
+}
 
 function Background() {
   return (
@@ -183,7 +310,7 @@ function SiteHeader() {
         <a
           href="#zaia"
           className="block"
-          aria-label="ZAIA home"
+          aria-label="ZAIA-Startseite"
         >
           <Image
             src="/brand/logolong.png?v=20260704"
@@ -210,7 +337,7 @@ function SiteHeader() {
           href="#download"
           className="hidden min-h-10 items-center justify-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.045] px-4 text-sm font-bold text-white transition hover:border-[#ff6265]/45 hover:bg-white/[0.07] sm:inline-flex"
         >
-          Download
+          Installieren
           <ArrowRight aria-hidden="true" size={15} />
         </a>
       </div>
@@ -219,38 +346,71 @@ function SiteHeader() {
 }
 
 function AnswersSection() {
+  const [openFaqItems, setOpenFaqItems] = useState<Set<string>>(new Set());
+
   return (
     <section id="answers" className="relative py-20 sm:py-24">
       <LetterMark letter="A" label="Answers" align="left" />
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <SectionHeader
           eyebrow="Answers"
-          title="Clear answers for the first questions."
-          description="Short, practical answers about what ZAIA is, how it fits into Zotero, and where the prototype is heading."
+          title="Klare Antworten auf die ersten Fragen."
+          description="Alle häufig gestellten Fragen rund um unser Plugin, auf einen Blick."
           align="center"
         />
 
-        <div className="mt-12 grid gap-4 lg:grid-cols-2">
-          {faqItems.map((item) => (
-            <details
-              key={item.question}
-              className="group rounded-[8px] border border-white/[0.09] bg-white/[0.045] p-5 transition hover:border-[#ff6265]/35 hover:bg-white/[0.06]"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left [&::-webkit-details-marker]:hidden">
-                <span className="font-display text-lg font-bold text-white">
-                  {item.question}
-                </span>
-                <ChevronDown
-                  aria-hidden="true"
-                  size={19}
-                  className="shrink-0 text-[#ff6b6d] transition group-open:rotate-180"
-                />
-              </summary>
-              <p className="mt-4 max-w-2xl text-sm leading-7 text-zinc-400">
-                {item.answer}
-              </p>
-            </details>
-          ))}
+        <div className="mt-12 grid items-start gap-4 lg:grid-cols-2">
+          {faqItems.map((item) => {
+            const isOpen = openFaqItems.has(item.question);
+
+            return (
+              <article
+                key={item.question}
+                className="self-start rounded-[8px] border border-white/[0.09] bg-white/[0.045] p-5 transition duration-300 hover:border-[#ff6265]/35 hover:bg-white/[0.06]"
+              >
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  className="flex w-full cursor-pointer items-center justify-between gap-4 text-left"
+                  onClick={() => {
+                    setOpenFaqItems((currentItems) => {
+                      const nextItems = new Set(currentItems);
+
+                      if (nextItems.has(item.question)) {
+                        nextItems.delete(item.question);
+                      } else {
+                        nextItems.add(item.question);
+                      }
+
+                      return nextItems;
+                    });
+                  }}
+                >
+                  <span className="font-display text-lg font-bold text-white">
+                    {item.question}
+                  </span>
+                  <ChevronDown
+                    aria-hidden="true"
+                    size={19}
+                    className={`shrink-0 text-[#ff6b6d] transition duration-300 ${isOpen ? "rotate-180" : ""
+                      }`}
+                  />
+                </button>
+                <div
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${isOpen
+                    ? "grid-rows-[1fr] opacity-100"
+                    : "grid-rows-[0fr] opacity-0"
+                    }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="mt-4 flex max-w-2xl flex-col text-sm leading-7 text-zinc-400">
+                      {item.answer}
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -268,16 +428,16 @@ function InsightsSection() {
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeader
             eyebrow="Insights"
-            title="Features that turn library context into research progress."
-            description="ZAIA combines search, questions, source analysis, filters, model flexibility, collaboration, modular skills, and fast access."
+            title="Features, die Bibliothekskontext in Forschungsfortschritt verwandeln."
+            description="Die wichtigsten Features, mit denen ZAIA wissenschaftliches Arbeiten in Zotero smarter macht."
           />
           <div className="flex items-center gap-3 rounded-[8px] border border-[#ff6265]/20 bg-[#ff6265]/10 px-4 py-3 text-sm font-semibold text-[#ff9a9b]">
             <Filter aria-hidden="true" size={18} />
-            Zotero-aware by design
+            Für Zotero-Arbeitsabläufe konzipiert
           </div>
         </div>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((feature) => (
             <FeatureCard key={feature.title} {...feature} />
           ))}
@@ -294,20 +454,20 @@ function AboutSection() {
       <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-start lg:px-10">
         <SectionHeader
           eyebrow="About"
-          title="A focused prototype for AI-supported literature work."
-          description="ZAIA is developed as part of a Wirtschaftsinformatik project. The aim is to prototype a serious AI-supported Zotero plugin that helps researchers work with scientific sources in a more contextual, searchable, and assistive way."
+          title="Das Team hinter ZAIA."
+          description="ZAIA entsteht im Rahmen des Moduls “Wirtschaftsinformatik-Projekt” an der Universität Potsdam. Hinter dem Plugin steht ein studentisches Projektteam, das Konzeption, Design, Entwicklung und Projektmanagement gemeinsam umsetzt."
         />
 
         <div className="grid gap-4 sm:grid-cols-2">
-          {aboutCards.map((item) => (
+          {teamMembers.map((item) => (
             <article
-              key={item.label}
+              key={item.name}
               className="rounded-[8px] border border-white/[0.09] bg-[#242525]/85 p-5"
             >
               <p className="font-display text-lg font-bold text-white">
-                {item.label}
+                {item.name}
               </p>
-              <p className="mt-3 text-sm leading-7 text-zinc-400">{item.text}</p>
+              <p className="mt-3 text-sm leading-7 text-zinc-400">{item.role}</p>
             </article>
           ))}
         </div>
@@ -317,63 +477,119 @@ function AboutSection() {
 }
 
 function DownloadSection() {
+  const [isInstallationGuideOpen, setIsInstallationGuideOpen] = useState(false);
+  const [isLargeViewport, setIsLargeViewport] = useState(false);
+  const [cardFrame, setCardFrame] = useState({ height: 0, offset: 0 });
+  const installationIntroRef = useRef<HTMLDivElement>(null);
+  const installationGuideRef = useRef<HTMLElement>(null);
+  const installationGuideContentRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const mediaQuery = window.matchMedia("(min-width: 1024px)");
+
+    const syncLayout = () => {
+      const introHeight = installationIntroRef.current?.offsetHeight ?? 0;
+      const guideElement = installationGuideRef.current;
+      const guideButton = guideElement?.querySelector("button");
+      const guideContentHeight =
+        installationGuideContentRef.current?.scrollHeight ?? 0;
+      const guideStyles = guideElement
+        ? window.getComputedStyle(guideElement)
+        : null;
+      const guideVerticalPadding = guideStyles
+        ? Number.parseFloat(guideStyles.paddingTop) +
+        Number.parseFloat(guideStyles.paddingBottom)
+        : 0;
+      const guideCollapsedHeight =
+        (guideButton instanceof HTMLElement ? guideButton.offsetHeight : 0) +
+        guideVerticalPadding;
+      const guideTargetHeight = isInstallationGuideOpen
+        ? guideCollapsedHeight + guideContentHeight
+        : guideCollapsedHeight;
+      const verticalGap = 28;
+      const nextIsLargeViewport = mediaQuery.matches;
+
+      setIsLargeViewport((currentValue) =>
+        currentValue === nextIsLargeViewport ? currentValue : nextIsLargeViewport,
+      );
+      setCardFrame((currentFrame) => {
+        const nextFrame = {
+          height: isInstallationGuideOpen
+            ? guideTargetHeight
+            : introHeight + verticalGap + guideTargetHeight,
+          offset: isInstallationGuideOpen ? introHeight + verticalGap : 0,
+        };
+
+        if (
+          currentFrame.height === nextFrame.height &&
+          currentFrame.offset === nextFrame.offset
+        ) {
+          return currentFrame;
+        }
+
+        return nextFrame;
+      });
+    };
+
+    syncLayout();
+    const animationFrame = window.requestAnimationFrame(syncLayout);
+    mediaQuery.addEventListener("change", syncLayout);
+    window.addEventListener("resize", syncLayout);
+
+    const resizeObserver =
+      typeof ResizeObserver === "undefined"
+        ? null
+        : new ResizeObserver(() => {
+          syncLayout();
+        });
+
+    if (resizeObserver) {
+      if (installationIntroRef.current) {
+        resizeObserver.observe(installationIntroRef.current);
+      }
+
+      resizeObserver.observe(document.documentElement);
+    }
+
+    return () => {
+      window.cancelAnimationFrame(animationFrame);
+      resizeObserver?.disconnect();
+      mediaQuery.removeEventListener("change", syncLayout);
+      window.removeEventListener("resize", syncLayout);
+    };
+  }, [isInstallationGuideOpen]);
+
+  const installationCardStyle: CSSProperties = isLargeViewport
+    ? {
+      height: cardFrame.height || undefined,
+      transform: `translateY(${cardFrame.offset}px)`,
+    }
+    : {};
+
   return (
     <section
       id="download"
       className="border-t border-white/[0.07] bg-white/[0.025] py-20 sm:py-24"
     >
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_auto] lg:items-center lg:px-10">
-        <div>
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#ff6265]/25 bg-[#ff6265]/10 px-4 py-2 text-sm font-semibold text-[#ff9a9b]">
-            <PackageCheck aria-hidden="true" size={16} />
-            Prototype in development
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div className="grid items-start gap-10 lg:grid-cols-[1fr_auto]">
+          <div className="flex flex-col">
+            <InstallationIntro rootRef={installationIntroRef} />
+            <div className="mt-7">
+              <InstallationGuide
+                rootRef={installationGuideRef}
+                contentRef={installationGuideContentRef}
+                isOpen={isInstallationGuideOpen}
+                onToggle={() => setIsInstallationGuideOpen((isOpen) => !isOpen)}
+              />
+            </div>
           </div>
-          <h2 className="font-display text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
-            Download <span className="gradient-text">ZAIA</span>
-          </h2>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-zinc-300">
-            The plugin is currently in development. Follow our progress and get
-            ready for the first release.
-          </p>
-
-          <div className="mt-7 flex flex-wrap gap-3">
-            {downloadNotes.map((note) => (
-              <span
-                key={note}
-                className="rounded-full border border-white/[0.1] bg-white/[0.045] px-4 py-2 text-sm text-zinc-300"
-              >
-                {note}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <div className="w-full rounded-[8px] border border-white/[0.09] bg-[#202121]/90 p-5 shadow-[0_24px_80px_rgba(0,0,0,0.24)] sm:min-w-[340px]">
-          <div className="mb-5 flex size-12 items-center justify-center rounded-[8px] bg-gradient-to-r from-[#ff6265] to-[#e03340] text-white shadow-[0_0_34px_rgba(224,51,64,0.3)]">
-            <Download aria-hidden="true" size={23} />
-          </div>
-          <p className="font-display text-2xl font-bold text-white">
-            First release
-          </p>
-          <p className="mt-3 text-sm leading-7 text-zinc-400">
-            Release information will be available soon.
-          </p>
-          <button
-            type="button"
-            disabled
-            className="mt-7 inline-flex min-h-12 w-full cursor-not-allowed items-center justify-center rounded-full bg-gradient-to-r from-[#ff6265]/70 to-[#e03340]/70 px-5 text-sm font-bold text-white opacity-75"
+          <div
+            className="transition-transform duration-300 ease-out will-change-transform"
+            style={installationCardStyle}
           >
-            Coming soon
-          </button>
-          <a
-            href={githubUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-white/[0.14] bg-white/[0.045] px-5 text-sm font-bold text-white transition hover:border-[#ff6265]/45 hover:bg-white/[0.07]"
-          >
-            GitHub placeholder
-            <ExternalLink aria-hidden="true" size={16} />
-          </a>
+            <InstallationCard />
+          </div>
         </div>
       </div>
     </section>

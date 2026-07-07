@@ -34,7 +34,7 @@ const satoshi = localFont({
 export const metadata: Metadata = {
   title: "ZAIA - Research reimagined",
   description:
-    "ZAIA is an AI-powered Zotero plugin for smarter search, source analysis, and research workflows.",
+    "ZAIA ist ein KI-gestütztes Zotero-Plugin für intelligentere Suche, Quellenanalyse und Forschungsabläufe.",
   icons: {
     icon: "/brand/IconPlugin.svg",
   },
@@ -47,7 +47,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="de"
       className={`${clashDisplay.variable} ${satoshi.variable} h-full scroll-smooth`}
     >
       <body className="min-h-full antialiased">{children}</body>

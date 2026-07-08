@@ -243,7 +243,7 @@ function InstallationCard() {
         <Download aria-hidden="true" size={23} />
       </div>
       <p className="font-display text-2xl font-bold text-white">
-        Release 1.0.0
+        Release 0.0.1
       </p>
       <p className="mt-3 text-sm leading-7 text-zinc-400">
         Veröffentlicht am: 24.07.2026

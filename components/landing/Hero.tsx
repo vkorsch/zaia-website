@@ -1,34 +1,62 @@
+import Image from "next/image";
 import {
   ArrowRight,
-  Bot,
+  ArrowUp,
   CheckCircle2,
-  Database,
+  ChevronDown,
+  ChevronUp,
   FileSearch,
+  HelpCircle,
   LibraryBig,
   MessageSquareText,
   Search,
+  Settings,
   Sparkles,
 } from "lucide-react";
+import appIcon from "@/app/images/zaia-app-icon.png";
 
-const sourceRows = [
-  {
-    title: "Literaturreview mit Retrieval-Augmentierung",
-    meta: "Zeitschriftenartikel - 2026",
-    score: "94%",
-  },
-  {
-    title: "Kontextbewusste Quellenbewertung",
-    meta: "Konferenzbeitrag - 2025",
-    score: "88%",
-  },
-  {
-    title: "Kollaborative Annotationsabläufe",
-    meta: "Arbeitspapier - 2024",
-    score: "81%",
-  },
-];
+function PopoutIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M5 5h14a2 2 0 0 1 2 2v12H3V7a2 2 0 0 1 2-2Z" />
+      <path d="M8 5v14" />
+      <path d="M13 9h4v4m0-4-6 6" />
+    </svg>
+  );
+}
 
-const insightTags = ["Methodenfit", "hohe Relevanz", "geteilte Bibliothek"];
+function MetadataIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M4 7h16" />
+      <path d="M4 12h16" />
+      <path d="M4 17h16" />
+      <path d="M8 5v4" />
+      <path d="M14 10v4" />
+      <path d="M10 15v4" />
+    </svg>
+  );
+}
 
 const productPillars = [
   {
@@ -54,129 +82,95 @@ const productPillars = [
 function HeroMockup() {
   return (
     <div
-      className="relative mx-auto w-full max-w-[660px]"
-      aria-label="Abstrakte Vorschau der ZAIA-Oberfläche"
+      aria-hidden="true"
+      className="relative mx-auto w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[380px]"
     >
-      <div
-        aria-hidden="true"
-        className="absolute -inset-3 rounded-[8px] bg-gradient-to-r from-[#ff6265]/18 to-transparent blur-2xl"
-      />
-      <div className="relative overflow-hidden rounded-[8px] border border-white/[0.12] bg-[#202121]/95 shadow-[0_30px_120px_rgba(0,0,0,0.42)]">
-        <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-3">
-          <div className="flex items-center gap-2">
-            <span className="size-2.5 rounded-full bg-[#ff6265]" />
-            <span className="size-2.5 rounded-full bg-white/30" />
-            <span className="size-2.5 rounded-full bg-white/20" />
-          </div>
-          <div className="flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.04] px-3 py-1 text-xs text-zinc-400">
-            <Sparkles aria-hidden="true" size={13} />
-            ZAIA-Assistent aktiv
-          </div>
-        </div>
+      <div className="absolute -inset-10 -z-20 rounded-[48px] bg-gradient-to-br from-[#ff6265]/30 via-[#ff6265]/10 to-transparent blur-3xl" />
 
-        <div className="grid gap-0 lg:grid-cols-[1.12fr_0.88fr]">
-          <div className="border-b border-white/[0.08] p-4 sm:p-5 lg:border-b-0 lg:border-r">
-            <div className="mb-5 flex items-center justify-between gap-4">
-              <div>
-                <p className="text-xs uppercase tracking-[0.18em] text-zinc-500">
-                  Zotero-Bibliothek
-                </p>
-                <h3 className="mt-1 font-display text-xl font-bold text-white">
-                  1.284 Quellen
+      <div className="relative animate-[zaia-float_7s_ease-in-out_infinite]">
+        <div className="absolute inset-0 -z-10 translate-x-5 translate-y-7 rotate-6 rounded-[8px] border border-white/[0.06] bg-white/[0.02]" />
+
+        <div className="-rotate-3 transition-transform duration-500 ease-out hover:rotate-0">
+          <div className="overflow-hidden rounded-[8px] border border-white/[0.12] bg-[#303030] text-zinc-50 shadow-[0_45px_150px_rgba(0,0,0,0.55)]">
+            {/* zai-top */}
+            <div className="px-4 pb-3 pt-4">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="min-w-0 flex-1 truncate text-[15px] font-[650] leading-[1.3]">
+                  ZAIA – Zotero AI Assistent
                 </h3>
+                <div className="flex flex-none items-center gap-1">
+                  <span className="flex size-[26px] items-center justify-center rounded-[6px] text-zinc-200">
+                    <HelpCircle size={16} />
+                  </span>
+                  <span className="flex size-[26px] items-center justify-center rounded-[6px] text-zinc-200">
+                    <PopoutIcon size={16} />
+                  </span>
+                  <span className="flex size-[26px] items-center justify-center rounded-[6px] text-zinc-200">
+                    <Settings size={16} />
+                  </span>
+                </div>
               </div>
-              <div className="flex size-11 items-center justify-center rounded-[8px] bg-white/[0.06] text-[#ff6b6d]">
-                <LibraryBig aria-hidden="true" size={22} />
-              </div>
-            </div>
 
-            <div className="mb-5 flex items-center gap-3 rounded-[8px] border border-white/[0.09] bg-white/[0.045] px-3 py-2.5">
-              <Search aria-hidden="true" className="shrink-0 text-zinc-500" size={18} />
-              <span className="min-w-0 flex-1 truncate text-sm text-zinc-300">
-                Fachartikel zur KI-gestützten Quellenbewertung
-              </span>
-              <span className="rounded-full bg-[#ff6265]/15 px-2.5 py-1 text-xs font-semibold text-[#ff8789]">
-                semantisch
-              </span>
-            </div>
+              {/* zai-model-picker (expanded) */}
+              <div className="mt-3 rounded-[8px] border border-white/[0.12] bg-[#3b3b3b] p-1">
+                <div className="flex w-full items-center justify-between gap-2 rounded-[5px] px-2.5 py-1.5">
+                  <span className="text-[12px] font-[650]">Modellauswahl</span>
+                  <ChevronUp size={12} className="shrink-0 opacity-70" />
+                </div>
 
-            <div className="space-y-3">
-              {sourceRows.map((source) => (
-                <div
-                  key={source.title}
-                  className="grid grid-cols-[1fr_auto] gap-4 rounded-[8px] border border-white/[0.08] bg-white/[0.035] p-3"
-                >
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-medium text-zinc-100">
-                      {source.title}
-                    </p>
-                    <p className="mt-1 text-xs text-zinc-500">{source.meta}</p>
+                <div className="grid gap-2 px-0.5 pb-0.5">
+                  <div
+                    className="grid grid-cols-2 gap-[3px] rounded-[7px] border border-white/[0.12] bg-[#424242] p-[3px]"
+                    role="group"
+                    aria-label="LLM Anbieter"
+                  >
+                    <span className="rounded-[5px] bg-[#1e1e1e] px-2 py-1 text-center text-[12px] font-semibold shadow-[0_1px_2px_rgba(0,0,0,0.35)]">
+                      Cloud
+                    </span>
+                    <span className="rounded-[5px] px-2 py-1 text-center text-[12px] font-semibold text-zinc-300">
+                      Lokal
+                    </span>
                   </div>
-                  <div className="flex items-center gap-1.5 self-start rounded-full bg-white/[0.05] px-2.5 py-1 text-xs font-semibold text-zinc-300">
-                    <CheckCircle2
-                      aria-hidden="true"
-                      size={13}
-                      className="text-[#ff6b6d]"
-                    />
-                    {source.score}
+
+                  <div className="flex h-8 items-center justify-between rounded-[6px] border border-white/[0.14] bg-[#1e1e1e] px-2.5">
+                    <span className="truncate text-[13px]">qwen3.6-27b</span>
+                    <ChevronDown size={12} className="shrink-0 opacity-70" />
                   </div>
                 </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex flex-col p-4 sm:p-5">
-            <div className="mb-5 flex items-center gap-3">
-              <div className="flex size-11 items-center justify-center rounded-[8px] bg-gradient-to-r from-[#ff6265] to-[#e03340] text-white">
-                <Bot aria-hidden="true" size={21} />
-              </div>
-              <div>
-                <p className="font-display text-lg font-bold text-white">
-                  Fragen an Ihre Bibliothek
-                </p>
-                <p className="text-xs text-zinc-500">Kontextbezogene Antworten</p>
               </div>
             </div>
 
-            <div className="rounded-[8px] border border-white/[0.09] bg-white/[0.04] p-4">
-              <div className="mb-4 flex items-start gap-3">
-                <MessageSquareText
-                  aria-hidden="true"
-                  className="mt-0.5 shrink-0 text-[#ff6b6d]"
-                  size={18}
-                />
-                <p className="text-sm leading-6 text-zinc-300">
-                  Welche Quellen eignen sich am besten zur Bewertung von KI-Recherchewerkzeugen?
-                </p>
-              </div>
-              <div className="space-y-2.5">
-                <div className="h-2 rounded-full bg-gradient-to-r from-[#ff6265] to-[#e03340]" />
-                <div className="h-2 w-4/5 rounded-full bg-white/[0.14]" />
-                <div className="h-2 w-2/3 rounded-full bg-white/[0.1]" />
-              </div>
+            <div className="mx-4 my-3 h-px bg-white/[0.12]" />
+
+            {/* zai-main (welcome, vertically centered) */}
+            <div className="flex min-h-[220px] flex-col items-center justify-center px-6 py-6 text-center">
+              <Image
+                src={appIcon}
+                alt="ZAIA App-Icon"
+                className="mb-3 h-[72px] w-[72px]"
+              />
+              <h4 className="text-[15px] font-[650] leading-[1.35]">
+                Willkommen bei ZAIA
+              </h4>
+              <p className="mt-1.5 max-w-[220px] text-[13px] leading-[1.45] text-zinc-400">
+                Dein Zotero AI Assistent für Fragen, Zusammenfassungen und
+                Recherche in deiner Bibliothek.
+              </p>
             </div>
 
-            <div className="mt-4 grid grid-cols-3 gap-2">
-              {insightTags.map((tag) => (
-                <div
-                  key={tag}
-                  className="rounded-[8px] border border-white/[0.08] bg-white/[0.035] px-2.5 py-3 text-center text-[11px] font-medium uppercase tracking-[0.08em] text-zinc-400"
-                >
-                  {tag}
+            {/* zai-footer / composer */}
+            <div className="px-3 pb-3">
+              <div className="relative rounded-[8px] border border-white/[0.14] bg-[#3b3b3b]">
+                <div className="min-h-[72px] px-2.5 pb-[42px] pr-[54px] pt-2.5 text-[13px] text-zinc-500">
+                  Frag etwas zur Bibliothek...
                 </div>
-              ))}
-            </div>
-
-            <div className="mt-auto pt-5">
-              <div className="rounded-[8px] border border-[#ff6265]/25 bg-[#ff6265]/10 p-4">
-                <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-[#ff8789]">
-                  <Database aria-hidden="true" size={16} />
-                  12 Quellengruppen analysiert
+                <div className="absolute bottom-2 left-2 flex items-center gap-1.5 text-zinc-300">
+                  <MetadataIcon size={15} />
+                  <span className="text-[12px]">Kontext</span>
                 </div>
-                <p className="text-sm leading-6 text-zinc-300">
-                  ZAIA hebt die relevantesten Fachartikel, Argumente, Metadaten
-                  und kollaborativen Kontexte direkt im Recherchefluss hervor.
-                </p>
+                <span className="absolute bottom-2 right-2 flex size-[38px] items-center justify-center rounded-[6px] bg-white text-[#1f2933]">
+                  <ArrowUp size={20} />
+                </span>
               </div>
             </div>
           </div>

@@ -137,10 +137,11 @@ const teamMembers = [
 ];
 
 const installationSteps = [
-  "Lade die aktuelle .xpi-Datei von ZAIA herunter.",
+  "Lade das aktuelle ZIP-Paket von ZAIA herunter und entpacke es.",
   "Öffne Zotero Desktop.",
   "Öffne in der oberen Menüleiste Werkzeuge → Plugins.",
-  "Ziehe die heruntergeladene .xpi-Datei in das Plugins-Fenster.",
+  "Klicke auf das Zahnrad und wähle Install Plugin From File… aus.",
+  "Wähle im entpackten Ordner die Datei zaia-v1.0.0.xpi aus.",
   "Bestätige die Installation, wenn Zotero danach fragt.",
   "Starte Zotero neu, falls Zotero oder ZAIA dich dazu auffordert.",
 ];
@@ -243,29 +244,30 @@ function InstallationCard() {
         <Download aria-hidden="true" size={23} />
       </div>
       <p className="font-display text-2xl font-bold text-white">
-        Release 0.0.1
+        Release 1.0.0
       </p>
       <p className="mt-3 text-sm leading-7 text-zinc-400">
-        Veröffentlicht am: 24.07.2026
+        Veröffentlicht am: 13.07.2026
       </p>
       <div className="flex-1" />
-      <button
-        type="button"
-        aria-disabled="true"
-        className="mt-7 inline-flex min-h-12 w-full cursor-default items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#ff6265] to-[#e03340] px-5 text-sm font-bold text-white shadow-[0_16px_42px_rgba(224,51,64,0.28)]"
+      <a
+        href="/downloads/zaia-v1.0.0.zip"
+        download="zaia-v1.0.0.zip"
+        className="mt-7 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#ff6265] to-[#e03340] px-5 text-sm font-bold text-white shadow-[0_16px_42px_rgba(224,51,64,0.28)] transition hover:brightness-110"
       >
-        .xpi-Datei herunterladen
+        ZIP-Paket herunterladen
         <Download aria-hidden="true" size={16} />
-      </button>
-      <button
-        type="button"
-        aria-disabled="true"
-        className="mt-3 inline-flex min-h-12 w-full cursor-default items-center justify-center gap-2 rounded-full border border-white/[0.14] bg-white/[0.045] px-5 text-sm font-bold text-white"
+      </a>
+      <a
+        href="https://github.com/Rausch6/wi-projekt-gruppe-2-sose-2026"
+        target="_blank"
+        rel="noreferrer"
+        className="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-white/[0.14] bg-white/[0.045] px-5 text-sm font-bold text-white transition hover:border-white/25 hover:bg-white/[0.07]"
       >
         <GithubMark size={16} />
         GitHub öffnen
         <ExternalLink aria-hidden="true" size={16} />
-      </button>
+      </a>
     </div>
   );
 }

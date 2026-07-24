@@ -244,15 +244,15 @@ function InstallationCard() {
         <Download aria-hidden="true" size={23} />
       </div>
       <p className="font-display text-2xl font-bold text-white">
-        Release 2.0.0
+        Release 1.0.1
       </p>
       <p className="mt-3 text-sm leading-7 text-zinc-400">
-        Veröffentlicht am: 24.07.2026
+        Veröffentlicht am: 15.07.2026
       </p>
       <div className="flex-1" />
       <a
-        href="/downloads/zaia-v2.0.0.zip"
-        download="zaia-v2.0.0.zip"
+        href="/downloads/zaia-v1.0.1.zip"
+        download="zaia-v1.0.1.zip"
         className="mt-7 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#ff6265] to-[#e03340] px-5 text-sm font-bold text-white shadow-[0_16px_42px_rgba(224,51,64,0.28)] transition hover:brightness-110"
       >
         ZIP-Paket herunterladen
